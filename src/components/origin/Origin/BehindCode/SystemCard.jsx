@@ -29,7 +29,6 @@ export default function SystemCard({ theme, data }) {
         transition-transform duration-300 ease-in-out hover:-translate-y-1
       ${theme ? "bg-white/50 hover:bg-white/60 border-white/10" : "bg-white/7 hover:bg-white/10 border-white/10"}`}
     >
-      {/* Image with notched top-left corner */}
       <div className="relative">
         <div
           className={`flex items-center gap-1 absolute top-2 right-2 text-xs bg-black/60 text-zinc-100 pl-1.5 pr-1.5 py-0.5 rounded-lg
@@ -66,19 +65,16 @@ export default function SystemCard({ theme, data }) {
         </div>
       </div>
 
-      {/* Title */}
       <h3
         className={`mt-1 px-2 text-lg font-semibold font-inter tracking-wide ${theme ? "text-zinc-900" : "text-white"}`}
       >
         {data.name}
       </h3>
 
-      {/* Divider */}
       <div
         className={`mx-2 mt-1 border-t ${theme ? "border-zinc-200" : "border-zinc-700/70"}`}
       />
 
-      {/* Footer: tag + arrow */}
       <div className="mt-2 flex items-center justify-between gap-3 px-2 pb-1">
         <span
           className={`inline-flex items-center gap-2 border rounded-full px-4 py-2 font-roboto text-[10px] uppercase tracking-wider

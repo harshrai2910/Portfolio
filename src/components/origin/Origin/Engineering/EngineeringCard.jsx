@@ -28,7 +28,6 @@ export const EngineeringCard = ({
         />
       </div>
 
-      {/* Content */}
       <div className="flex min-w-0 flex-col justify-between gap-5 px-2 pb-2 sm:py-3 sm:pl-0 sm:pr-3">
         <div className="space-y-2.5">
           <div className="flex items-center gap-2 font-inter text-xs font-medium text-slate-500 sm:text-sm">

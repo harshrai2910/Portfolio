@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "../../../../redux/hooks/themeHook";
 
-// Each line is a list of [type, text] tokens, so we can color them
-// and reveal them one character at a time.
 const LINES = [
   [["comment", "// who I am"]],
   [
@@ -48,7 +46,6 @@ const LINES = [
   [["plain", "};"]],
 ];
 
-// Precompute where each token starts in the full character stream.
 let offset = 0;
 const DATA = LINES.map((line) =>
   line.map(([type, text]) => {

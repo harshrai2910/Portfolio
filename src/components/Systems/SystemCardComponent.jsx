@@ -9,8 +9,6 @@ export const SystemCardComponent = () => {
   const location = useLocation();
   const data = systems.find((data) => data.path === location.pathname);
 
-  console.log(location.pathname);
-  console.log(data);
 
   return (
     <>

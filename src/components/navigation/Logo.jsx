@@ -18,9 +18,9 @@ export const Logo = () => {
             HARSH
           </h1>
           <p
-            className={`${theme ? "text-zinc-500" : "text-zinc-400"} font-medium text-[10px] leading-tight tracking-widest`}
+            className={`${theme ? "text-zinc-500" : "text-zinc-400"} font-medium text-[10px] uppercase leading-tight tracking-widest`}
           >
-            SOFTWARE DEVELOPER
+            full-stack developer
           </p>
         </div>
       </Link>
