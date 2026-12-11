@@ -27,9 +27,9 @@ export const Introduction = () => {
     <div className="space-y-4 min-w-0 w-full">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium font-roboto text-subtle">
         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent ring-4 ring-accent/20"></span>
-        <p>MERN Developer</p>
+        <p className="uppercase">MERN Developer</p>
         <span>•</span>
-        <p>Backend Focused</p>
+        <p className="uppercase">Backend Focused</p>
       </div>
 
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-inter tracking-wide mb-5 text-main">
