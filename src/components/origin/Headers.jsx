@@ -20,7 +20,7 @@ export const Headers = ({ data }) => {
           <p
             className={`font-medium font-roboto text-xs ${theme ? "text-zinc-600" : "text-zinc-400"}`}
           >
-            // {data.label}
+            {data.label}
           </p>
           <h1
             className={`font-bold text-xl sm:text-2xl font-inter tracking-wide ${theme ? "text-zinc-900" : "text-zinc-100"}`}
@@ -39,7 +39,7 @@ export const Headers = ({ data }) => {
         to={data.buttonLink}
         className={`self-start md:self-auto shrink-0 whitespace-nowrap border-none flex items-center gap-4
           font-medium p-1 pl-7 rounded-full shadow-lg transition-all
-          ${theme ? "bg-white/70 border-white/80" : "bg-white/[0.07] border-white/15"}`}
+          ${theme ? "bg-white/70 border-white/80 hover:bg-white/90 active:bg-white/20" : "bg-white/[0.07] border-white/15 hover:bg-white/10 active:bg-white/5"}`}
       >
         <span className={theme ? "text-zinc-700" : "text-zinc-300"}>
           {data.buttonText}

@@ -2,7 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 export const Theme = createSlice({
   name: "theme",
-  initialState: true,
+  initialState: false,
   reducers: {
     changeTheme: (state) => !state,
   },

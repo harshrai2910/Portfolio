@@ -72,19 +72,21 @@ export default function ProjectCardHeader({
           </ul>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={links.live}
-              target="_blank"
-              className={`border-2 flex items-center gap-4 font-medium p-1 pr-7 rounded-full shadow-lg transition-all whitespace-nowrap
+            {links.live && (
+              <a
+                href={links.live}
+                target="_blank"
+                className={`border-2 flex items-center gap-4 font-medium p-1 pr-7 rounded-full shadow-lg transition-all whitespace-nowrap
             ${theme ? "bg-white/70 border-white/80" : "bg-white/20 border-white/10"}`}
-            >
-              <span className="rounded-full bg-orange-500 p-3 shadow-[inset_0_2px_8px_rgba(255,255,255,0.3)]">
-                <ExternalLink size={18} />
-              </span>
-              <span className={theme ? "text-zinc-700" : "text-white"}>
-                View live demo
-              </span>
-            </a>
+              >
+                <span className="rounded-full bg-orange-500 p-3 shadow-[inset_0_2px_8px_rgba(255,255,255,0.3)]">
+                  <ExternalLink size={18} />
+                </span>
+                <span className={theme ? "text-zinc-700" : "text-white"}>
+                  View live demo
+                </span>
+              </a>
+            )}
             <a
               href={links.github}
               target="_blank"

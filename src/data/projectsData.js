@@ -1,6 +1,7 @@
 import project_01 from "../assets/project_01.png";
 import project_02 from "../assets/project_02.png";
 import project_03 from "../assets/project_03.png";
+import project_04 from "../assets/project_04.png";
 
 export const projects = [
   {
@@ -270,6 +271,143 @@ export const projects = [
   },
   {
     id: "03",
+    name: "Online Test Platform",
+    tagline: "An assessment platform built for online testing and evaluation.",
+    category: "Full Stack web-application",
+    status: "Live",
+    path: "/project/online-test",
+    web: "testneck.app",
+
+    description:
+      "A full-stack online assessment platform that allows students to attempt timed tests, track their performance, and review detailed evaluation reports.",
+
+    image: project_04,
+
+    techStack: ["React", "Node.js", "Express.js", "MongoDB", "JavaScript"],
+
+    links: {
+      github: "https://github.com/harshrai2910/Online-test-application",
+      live: "https://online-testneck.vercel.app/",
+    },
+
+    statistics: [
+      { value: "7", label: "REST APIs" },
+      { value: "3", label: "Database Models" },
+      { value: "10", label: "MCQs Per Test" },
+    ],
+
+    overview: {
+      problem:
+        "Students need a reliable platform to attempt timed assessments without losing their progress or having limited visibility into their performance.",
+
+      solution:
+        "The platform provides authenticated test sessions, automatic submission, persistent progress, and detailed result evaluation.",
+    },
+
+    features: [
+      {
+        title: "Student Authentication",
+        description:
+          "Secure student registration and login using bcrypt password hashing and session-based authentication.",
+      },
+      {
+        title: "Timed Assessments",
+        description:
+          "Attempt multiple-choice questions within a fixed 10-minute time limit.",
+      },
+      {
+        title: "Refresh-Safe Test Sessions",
+        description:
+          "Preserve selected answers and timer state across page reloads, allowing students to resume ongoing assessments.",
+      },
+      {
+        title: "Automatic Submission",
+        description:
+          "Automatically submit assessments when the countdown timer expires.",
+      },
+      {
+        title: "Result Evaluation",
+        description:
+          "Display final scores, correct and incorrect answers, and attempted and unattempted questions.",
+      },
+      {
+        title: "Question-wise Review",
+        description:
+          "Compare selected answers against correct answers to help students understand their performance.",
+      },
+      {
+        title: "Test History",
+        description:
+          "Maintain previous assessment results with scores and submission dates.",
+      },
+    ],
+
+    engineering: {
+      architecture: [
+        "MVC backend architecture",
+        "RESTful API design",
+        "Three MongoDB models",
+        "Separate frontend and backend deployments",
+      ],
+
+      implementations: [
+        "Session-based authentication",
+        "Bcrypt password hashing",
+        "Refresh-safe assessment state management",
+        "Persistent timer and selected answers",
+        "Automatic test submission",
+        "Question-wise result evaluation",
+      ],
+
+      challenges: [
+        {
+          title: "Maintaining Test State Across Refreshes",
+          problem:
+            "Refreshing the browser during an ongoing assessment could result in losing selected answers and interrupting the countdown timer.",
+
+          solution:
+            "Persisted test questions, selected answers, and test start time in sessionStorage to restore the assessment state after a page reload.",
+
+          result:
+            "Students can refresh the page and continue their ongoing assessment without losing progress or resetting the timer.",
+        },
+        {
+          title: "Automated Assessment Submission",
+          problem:
+            "Assessments needed to be submitted automatically when the allotted time expired.",
+
+          solution:
+            "Implemented countdown-based timer handling with automatic submission when the remaining time reaches zero.",
+
+          result:
+            "Ensured time-bound assessments are submitted without requiring manual intervention.",
+        },
+      ],
+    },
+
+    deployment: {
+      frontend: "Vercel",
+      backend: "Render",
+      database: "MongoDB Atlas",
+    },
+
+    learnings: [
+      "Full-stack application architecture",
+      "Session-based authentication",
+      "Client-side state persistence",
+      "Timer management and automatic submission",
+      "Assessment evaluation logic",
+      "Production deployment and debugging",
+    ],
+
+    futureScope: [
+      "Admin dashboard for managing questions and assessments",
+      "Support for multiple tests and categories",
+      "Performance analytics and progress tracking",
+    ],
+  },
+  {
+    id: "04",
     name: "Link Saver",
     slug: "link-saver",
     tagline: "A personal space to save and manage useful links.",
@@ -294,7 +432,6 @@ export const projects = [
 
     links: {
       github: "https://lnkd.in/gz_fhEXY",
-      live: "#",
     },
 
     statistics: [
@@ -393,7 +530,6 @@ export const projects = [
       frontend: "React.js",
       backend: "Node.js",
       database: "MongoDB",
-      storage: null,
     },
 
     learnings: [
