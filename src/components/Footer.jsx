@@ -1,10 +1,8 @@
-import { ArrowUp, CircleLetterH } from "lucide-react";
-import { useTheme } from "../redux/hooks/themeHook";
+import { CircleLetterH } from "lucide-react";
 import { Link } from "react-router-dom";
 import { IoLogoLinkedin } from "react-icons/io";
 import { DiGithubBadge } from "react-icons/di";
 import { TbBrandLeetcode } from "react-icons/tb";
-// import { Logo } from "./Logo";
 
 const links = [
   { label: "Origin", to: "/" },
@@ -32,41 +30,24 @@ const socials = [
   },
 ];
 
-export const Footer = ({ back }) => {
-  const { theme } = useTheme();
+const heading =
+  "mb-4 flex items-center gap-3 font-roboto text-xs font-medium tracking-widest text-subtle";
 
-  const muted = theme ? "text-zinc-500" : "text-zinc-400";
-  const strong = theme ? "text-zinc-900" : "text-zinc-100";
-  const chip = theme
-    ? "bg-zinc-200 text-zinc-700 hover:bg-zinc-300"
-    : "bg-zinc-700 text-zinc-100 hover:bg-zinc-600";
-
+export const Footer = () => {
   return (
     <footer className="w-full px-2 pb-4 sm:px-4">
-      <div
-        className={`mx-auto w-full max-w-6xl rounded-3xl border-2 p-6 shadow-sm md:p-10
-        ${theme ? "border-white bg-white/20" : "border-white/5 bg-white/3"}`}
-      >
-        {/* Top: brand, nav, socials */}
+      <div className="mx-auto w-full max-w-6xl rounded-3xl border-2 border-edge bg-card p-6 shadow-soft md:p-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand */}
           <div className="space-y-4">
-            <CircleLetterH
-              className={theme ? "text-zinc-800" : "text-zinc-300"}
-            />
-            <p
-              className={`max-w-xs font-inter text-sm leading-relaxed ${muted}`}
-            >
-              Building cool things, breaking limits, and exploring what’s
-              possible with code.
+            <CircleLetterH className="text-main" />
+            <p className="max-w-xs font-inter text-sm leading-relaxed text-muted">
+              I build full-stack web apps, with a soft spot for the backend.
             </p>
-            <span
-              className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 font-mono text-xs font-medium tracking-wider
-                ${theme ? "border-zinc-200 bg-white text-zinc-700" : "border-zinc-700 bg-zinc-900/60 text-zinc-200"}`}
-            >
+            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 font-roboto text-xs font-medium tracking-wider text-main">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-500 opacity-60 motion-reduce:animate-none" />
-                <span className="relative inline-flex size-2 rounded-full bg-orange-500" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-2 rounded-full bg-accent" />
               </span>
               OPEN TO WORK
             </span>
@@ -74,8 +55,8 @@ export const Footer = ({ back }) => {
 
           {/* Navigation */}
           <nav aria-label="Footer">
-            <p className="mb-4 flex items-center gap-3 font-mono text-xs font-medium tracking-widest text-zinc-500">
-              <span className="h-0.5 w-5 rounded-full bg-orange-500" />
+            <p className={heading}>
+              <span className="h-0.5 w-5 rounded-full bg-accent" />
               NAVIGATE
             </p>
             <ul className="space-y-2.5">
@@ -83,7 +64,7 @@ export const Footer = ({ back }) => {
                 <li key={l.label}>
                   <Link
                     to={l.to}
-                    className={`font-mono text-xs font-semibold uppercase tracking-widest transition hover:text-orange-500 ${strong}`}
+                    className="font-roboto text-xs font-semibold uppercase tracking-widest text-main transition hover:text-accent"
                   >
                     {l.label}
                   </Link>
@@ -94,8 +75,8 @@ export const Footer = ({ back }) => {
 
           {/* Socials */}
           <div>
-            <p className="mb-4 flex items-center gap-3 font-mono text-xs font-medium tracking-widest text-zinc-500">
-              <span className="h-0.5 w-5 rounded-full bg-orange-500" />
+            <p className={heading}>
+              <span className="h-0.5 w-5 rounded-full bg-accent" />
               CONNECT
             </p>
             <div className="flex gap-3">
@@ -106,7 +87,7 @@ export const Footer = ({ back }) => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className={`grid size-11 place-items-center rounded-full transition hover:-translate-y-0.5 hover:text-orange-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 ${chip}`}
+                  className="grid size-11 place-items-center rounded-full bg-surface text-main shadow-small transition hover:-translate-y-0.5 hover:bg-hover hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <Icon className="size-5" />
                 </a>
@@ -114,7 +95,7 @@ export const Footer = ({ back }) => {
             </div>
             <a
               href="mailto:harsh.azm292005@gmail.com"
-              className={`mt-4 inline-block font-inter text-sm transition hover:text-orange-500 ${muted}`}
+              className="mt-4 inline-block font-inter text-sm text-muted transition hover:text-accent"
             >
               harsh.azm292005@gmail.com
             </a>
@@ -122,11 +103,8 @@ export const Footer = ({ back }) => {
         </div>
 
         {/* Bottom bar */}
-        <div
-          className={`mt-10 flex items-center justify-center gap-4 border-t pt-6 sm:flex-row sm:items-center
-            ${theme ? "border-zinc-200" : "border-zinc-700"}`}
-        >
-          <p className={`font-mono text-xs tracking-wider ${muted}`}>
+        <div className="mt-10 flex justify-center border-t border-line pt-6">
+          <p className="font-roboto text-xs tracking-wider text-muted">
             &copy; {new Date().getFullYear()} HARSH RAI. BUILT WITH REACT &amp;
             TAILWIND.
           </p>

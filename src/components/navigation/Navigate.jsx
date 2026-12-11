@@ -1,38 +1,27 @@
 import { useLocation, Link } from "react-router-dom";
-import { useTheme } from "../../redux/hooks/themeHook";
+
+const links = [
+  { path: "/", label: "ORIGIN" },
+  { path: "/projects", label: "PROJECTS" },
+  { path: "/engineering", label: "ENGINEERING" },
+  { path: "/systems", label: "SYSTEMS" },
+  { path: "/contact", label: "CONTACT" },
+];
 
 export const Navigate = () => {
-  const location = useLocation();
-  const { theme } = useTheme();
+  const { pathname } = useLocation();
 
-  const navClass = (path) =>
-    `px-5 py-3 rounded-full border-none transition-all tracking-wider ${
-      location.pathname === path
-        ? `shadow-sm ${theme ? "bg-white text-zinc-600" : "bg-zinc-800 text-white"}`
-        : `${theme ? "text-zinc-800" : "text-zinc-100"}`
-    }`;
-
-  return (
-    <>
-      <Link to="/" className={navClass("/")}>
-        ORIGIN
-      </Link>
-      |
-      <Link to="/projects" className={navClass("/projects")}>
-        PROJECTS
-      </Link>
-      |
-      <Link to="/engineering" className={navClass("/engineering")}>
-        ENGINEERING
-      </Link>
-      |
-      <Link to="/systems" className={navClass("/systems")}>
-        SYSTEMS
-      </Link>
-      |
-      <Link to="/contact" className={navClass("/contact")}>
-        CONTACT
-      </Link>
-    </>
-  );
+  return links.map(({ path, label }) => (
+    <Link
+      key={path}
+      to={path}
+      className={`rounded-full px-5 py-3 tracking-wider transition-all ${
+        pathname === path
+          ? "bg-surface text-main shadow-small"
+          : "text-muted hover:text-main"
+      }`}
+    >
+      {label}
+    </Link>
+  ));
 };

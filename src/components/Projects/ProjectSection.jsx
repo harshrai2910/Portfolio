@@ -1,14 +1,11 @@
 import { useLocation } from "react-router-dom";
 import sectionData from "../../data/headerData";
 import { projects } from "../../data/projectsData";
-import { useTheme } from "../../redux/hooks/themeHook";
 import { Footer } from "../Footer";
 import { ProjectCard } from "../origin/Origin/featuredWork/ProjectCard";
 import { UniversalHeader } from "../UniversalHeader";
-import { useEffect } from "react";
 
 export const ProjectSection = () => {
-  const { theme } = useTheme();
   const location = useLocation();
 
   return (

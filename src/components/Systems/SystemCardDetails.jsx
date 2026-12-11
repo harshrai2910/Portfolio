@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, FlaskConical, X } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { FaLinux, FaDocker } from "react-icons/fa";
 import { IoGitNetworkOutline, IoTerminalOutline } from "react-icons/io5";
 import { GoWorkflow } from "react-icons/go";
@@ -15,31 +14,22 @@ const iconMap = {
   DiGithubBadge,
 };
 
-export const SystemCardDetails = ({ theme, data }) => {
+const panel =
+  "rounded-3xl sm:rounded-2xl border border-edge bg-card shadow-soft";
+const chip = "border border-line bg-surface text-muted";
+
+export const SystemCardDetails = ({ data }) => {
   const Icon = iconMap[data.icon];
-
-  const panel = `rounded-3xl border p-5 shadow-xl sm:rounded-2xl sm:p-6 ${
-    theme ? "bg-white/50 border-white/10" : "bg-white/7 border-white/10"
-  }`;
-  const heading = theme ? "text-zinc-900" : "text-white";
-  const body = theme ? "text-zinc-700" : "text-zinc-300";
-  const muted = theme ? "text-zinc-500" : "text-zinc-400";
-  const divider = theme ? "border-zinc-200" : "border-zinc-700/70";
-  const chip = theme
-    ? "bg-black/5 border-black/1 text-zinc-800"
-    : "bg-black/10 border-white/20 text-zinc-300";
-
   const environment = Object.entries(data.environment || {});
-  const images = data.exploration?.images || [];
 
   return (
     <main className="mx-auto w-full max-w-6xl px-2">
       <Link
         to="/systems"
-        className={`group inline-flex items-center gap-2 text-sm font-inter transition-colors hover:text-orange-500 ${muted}`}
+        className="group inline-flex items-center gap-2 font-inter text-sm text-muted transition-colors hover:text-accent"
       >
         <span
-          className={`grid size-8 place-items-center rounded-full border transition group-hover:-translate-x-1 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white ${chip}`}
+          className={`grid size-8 place-items-center rounded-full transition group-hover:-translate-x-1 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent ${chip}`}
         >
           <ArrowLeft size={15} />
         </span>
@@ -48,25 +38,21 @@ export const SystemCardDetails = ({ theme, data }) => {
 
       <header className="mt-6 flex flex-col gap-4">
         <span
-          className={`inline-flex w-fit items-center gap-2 rounded-full border px-4 py-2 font-roboto text-[10px] uppercase tracking-wider ${chip}`}
+          className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 font-roboto text-[10px] uppercase tracking-wider ${chip}`}
         >
           {Icon && <Icon size={13} />}
           {data.tag}
         </span>
-        <h1
-          className={`font-inter text-3xl font-semibold tracking-wide sm:text-4xl ${heading}`}
-        >
+        <h1 className="font-inter text-3xl font-semibold tracking-wide text-main sm:text-4xl">
           {data.title}
         </h1>
-        <p className={`max-w-2xl text-base leading-relaxed font-inter ${body}`}>
+        <p className="max-w-2xl font-inter text-base leading-relaxed text-muted">
           {data.description}
         </p>
       </header>
 
-      <section className={`mt-8 p-1 sm:p-2 ${panel} p-1! sm:p-2!`}>
-        <div
-          className={`overflow-hidden rounded-2xl ${theme ? "bg-zinc-100" : "bg-zinc-800"}`}
-        >
+      <section className={`mt-8 p-1 sm:p-2 ${panel}`}>
+        <div className="overflow-hidden rounded-2xl bg-page">
           <img
             src={data.image}
             alt={`${data.name} preview`}
@@ -74,16 +60,10 @@ export const SystemCardDetails = ({ theme, data }) => {
           />
         </div>
         <div className="flex items-center justify-between gap-3 px-2 py-2">
-          <h2 className={`font-inter text-lg font-semibold ${heading}`}>
+          <h2 className="font-inter text-lg font-semibold text-main">
             {data.name}
           </h2>
-          <span
-            className={`grid size-11 place-items-center rounded-full border-2 text-orange-500 shadow-sm ${
-              theme
-                ? "bg-black/5 border-black/1"
-                : "bg-black/10 border-white/20"
-            }`}
-          >
+          <span className="grid size-11 place-items-center rounded-full border-2 border-line bg-surface text-accent shadow-small">
             {Icon && <Icon size={18} />}
           </span>
         </div>
@@ -91,23 +71,21 @@ export const SystemCardDetails = ({ theme, data }) => {
 
       {/* Environment + Experience */}
       <div className="mt-6 grid gap-6 md:grid-cols-5">
-        <section className={`${panel} md:col-span-2`}>
-          <h2 className={`font-inter text-lg font-semibold ${heading}`}>
+        <section className={`p-5 sm:p-6 md:col-span-2 ${panel}`}>
+          <h2 className="font-inter text-lg font-semibold text-main">
             Environment
           </h2>
-          <div className={`mt-2 border-t ${divider}`} />
-          <dl className="mt-3 flex flex-col">
-            {environment.map(([key, value], i) => (
+          <div className="mt-2 border-t border-line" />
+          <dl className="mt-3 flex flex-col divide-y divide-line">
+            {environment.map(([key, value]) => (
               <div
                 key={key}
-                className={`flex items-center justify-between gap-4 py-3 ${
-                  i !== environment.length - 1 ? `border-b ${divider}` : ""
-                }`}
+                className="flex items-center justify-between gap-4 py-3"
               >
-                <dt className={`font-roboto text-xs capitalize ${muted}`}>
+                <dt className="font-roboto text-xs capitalize text-subtle">
                   {key}
                 </dt>
-                <dd className={`text-sm font-inter font-medium ${heading}`}>
+                <dd className="font-inter text-sm font-medium text-main">
                   {value}
                 </dd>
               </div>
@@ -115,18 +93,18 @@ export const SystemCardDetails = ({ theme, data }) => {
           </dl>
         </section>
 
-        <section className={`${panel} md:col-span-3`}>
-          <h2 className={`font-inter text-lg font-semibold ${heading}`}>
+        <section className={`p-5 sm:p-6 md:col-span-3 ${panel}`}>
+          <h2 className="font-inter text-lg font-semibold text-main">
             What I've worked with
           </h2>
-          <div className={`mt-2 border-t ${divider}`} />
+          <div className="mt-2 border-t border-line" />
           <ul className="mt-4 flex flex-wrap gap-2 font-inter">
             {data.experience?.map((item) => (
               <li
                 key={item}
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs ${chip}`}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs ${chip}`}
               >
-                <Check size={13} className="text-orange-500" />
+                <Check size={13} className="text-accent" />
                 {item}
               </li>
             ))}

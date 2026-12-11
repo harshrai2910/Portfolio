@@ -1,8 +1,62 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
 
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* backgrounds */
+  --color-page: #dfe2e6; /* whole page */
+  --color-card: rgb(234 236 239 / 0.6); /* sections */
+  --color-card-inner: rgb(245 246 248 / 0.6); /* card on a card */
+
+  --color-surface: #ffffff; /* buttons, tags, active nav */
+  --color-hover: #f0f2f4;
+
+  /* text */
+  --color-main: #15171a; /* headings */
+  --color-muted: #50565e; /* paragraphs */
+  --color-subtle: #5f666f; /* labels, line numbers */
+
+  /* borders */
+  --color-edge: rgb(255 255 255 / 0.8);
+  --color-line: #c9ced4; /* dividers */
+
+  /* accent */
+  --color-accent: #0f766e;
+  --color-accent-hover: #115e59;
+  --color-on-accent: #ffffff; /* text on accent */
+
+  /* shadows */
+  --shadow-soft: 0 10px 30px rgb(20 30 45 / 0.08);
+  --shadow-small: 0 2px 8px rgb(20 30 45 / 0.08);
+
+  /* fonts */
   --font-inter: "Inter", sans-serif;
   --font-roboto: "Roboto Mono", monospace;
+}
+
+.dark {
+  --color-page: #18181b;
+  --color-card: rgb(33 33 36 / 0.6);
+  --color-card-inner: rgb(39 39 42 / 0.6);
+  --color-surface: #2e2e32;
+  --color-hover: #38383d;
+
+  --color-main: #f4f4f5;
+  --color-muted: #b4b4bb;
+  --color-subtle: #94949d;
+
+  --color-edge: rgb(255 255 255 / 0.08);
+  --color-line: #3f3f46;
+
+  --color-accent: #2dd4bf;
+  --color-accent-hover: #5eead4;
+  --color-on-accent: #042f2e;
+
+  --shadow-soft: 0 10px 30px rgb(0 0 0 / 0.35);
+  --shadow-small: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+
+.bg-card {
+  backdrop-filter: blur(20px);
 }

@@ -18,7 +18,7 @@ function App() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    document.body.style.backgroundColor = theme ? "#e9edf5" : "#0e1011";
+    document.body.classList.toggle("dark", !theme);
   }, [theme]);
 
   useEffect(() => {

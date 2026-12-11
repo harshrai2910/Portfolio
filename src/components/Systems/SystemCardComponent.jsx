@@ -1,18 +1,15 @@
 import { useLocation } from "react-router-dom";
 import { systems } from "../../data/systemsData";
 import { SystemCardDetails } from "./SystemCardDetails";
-import { useTheme } from "../../redux/hooks/themeHook";
 import { Footer } from "../Footer";
 
 export const SystemCardComponent = () => {
-  const { theme } = useTheme();
   const location = useLocation();
   const data = systems.find((data) => data.path === location.pathname);
 
-
   return (
     <>
-      <SystemCardDetails theme={theme} data={data} />
+      <SystemCardDetails data={data} />
       <Footer />
     </>
   );

@@ -24,9 +24,9 @@ const LINES = [
     ["plain", ", "],
     ["str", '"Node.js"'],
     ["plain", ", "],
-    ["str", '"Redux"'],
+    ["str", '"Express.js"'],
     ["plain", ", "],
-    ["str", '"JavaScript"'],
+    ["str", '"MongoDB"'],
     ["plain", "],"],
   ],
   [
@@ -126,7 +126,7 @@ export const CodeCard = () => {
       {/* soft orange glow behind the card, ties into the background blobs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 rounded-4xl bg-orange-500/20 blur-3xl"
+        className="pointer-events-none absolute -inset-4 rounded-4xl bg-teal-500/10 blur-3xl"
       />
 
       <div

@@ -11,7 +11,7 @@ export const OriginSection = () => {
       <FeaturedProjects />
       <Engineerd />
       <Systems />
-      <Footer back={"/"} />
+      <Footer />
     </>
   );
 };

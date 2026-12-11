@@ -1,80 +1,63 @@
 import { ArrowRight } from "lucide-react";
-import { useTheme } from "../../../../redux/hooks/themeHook";
 import { IoLogoLinkedin } from "react-icons/io";
 import { DiGithubBadge } from "react-icons/di";
 import { TbBrandLeetcode } from "react-icons/tb";
 import { Link } from "react-router-dom";
 
+const links = [
+  {
+    name: "LinkedIn",
+    link: "https://www.linkedin.com/in/harsh-rai-842126333/",
+    icon: <IoLogoLinkedin />,
+  },
+  {
+    name: "GitHub",
+    link: "https://github.com/harshrai2910",
+    icon: <DiGithubBadge />,
+  },
+  {
+    name: "LeetCode",
+    link: "https://leetcode.com/u/Harsh_rai_2025/",
+    icon: <TbBrandLeetcode />,
+  },
+];
+
 export const Introduction = () => {
-  const { theme } = useTheme();
-
-  const links = [
-    {
-      id: 1,
-      name: "Linkedin",
-      link: "https://www.linkedin.com/in/harsh-rai-842126333/",
-      icon: <IoLogoLinkedin />,
-    },
-    {
-      id: 2,
-      name: "Github",
-      link: "https://github.com/harshrai2910",
-      icon: <DiGithubBadge />,
-    },
-    {
-      id: 3,
-      name: "Leetcode",
-      link: "https://leetcode.com/u/Harsh_rai_2025/",
-      icon: <TbBrandLeetcode />,
-    },
-  ];
-
   return (
     <div className="space-y-4 min-w-0 w-full">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium font-roboto text-zinc-500">
-        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500 shadow-[0_0_10px_4px_rgba(139,55,10,0.2)]"></span>
-        <p>FULL-STACK DEVELOPER</p>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium font-roboto text-subtle">
+        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent ring-4 ring-accent/20"></span>
+        <p>MERN Developer</p>
         <span>•</span>
-        <p>CURIOUS ENGINEER</p>
+        <p>Backend Focused</p>
       </div>
 
-      <h1
-        className={`text-4xl sm:text-5xl md:text-6xl font-bold font-inter tracking-wide mb-5 ${theme ? "text-zinc-900" : "text-zinc-100"}`}
-      >
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-inter tracking-wide mb-5 text-main">
         Hi! I'm Harsh Rai
       </h1>
 
-      <p
-        className={`text-lg sm:text-xl font-medium max-w-sm font-inter tracking-wide mb-7 ${theme ? "text-zinc-600" : "text-zinc-400"}`}
-      >
-        Building cool things, breaking limits, and exploring what's possible
-        with code.
+      <p className="text-lg sm:text-xl font-medium max-w-sm font-inter tracking-wide mb-7 text-muted">
+        I build full-stack web apps, with a soft spot for the backend.
       </p>
 
       <div className="flex flex-wrap gap-2 mb-7">
         <Link
           to="/projects"
-          className={`border-2 flex items-center gap-4 font-medium p-1 pr-7 rounded-full shadow-lg transition-all whitespace-nowrap
-            ${theme ? "bg-white/70 border-white/80" : "bg-white/20 border-white/10 active:bg-white/5"}`}
+          className="flex items-center gap-4 font-medium p-1 pr-7 rounded-full border-2 border-edge bg-surface text-main shadow-soft hover:bg-hover transition-all whitespace-nowrap"
         >
-          <span className="rounded-full bg-orange-500 p-3 shadow-[inset_0_2px_8px_rgba(255,255,255,0.5)]">
+          <span className="rounded-full bg-accent text-on-accent p-3">
             <ArrowRight size={18} />
           </span>
-          <span className={theme ? "text-zinc-700" : "text-white"}>
-            Explore Work
-          </span>
+          View My Projects
         </Link>
-        <Link
-          to="/systems"
-          className={`border-2 flex items-center gap-4 font-medium px-8 py-3 rounded-full shadow-sm transition-all whitespace-nowrap
-            ${
-              theme
-                ? "bg-white border-white/80 text-zinc-700 hover:bg-white/90 active:bg-white/20"
-                : "bg-white/7 border-white/10 text-zinc-300 hover:bg-white/10 active:bg-white/5"
-            }`}
+
+        <a
+          href={`${import.meta.env.BASE_URL}Harsh_Rai_Resume.pdf`}
+          download="Harsh_Rai_Resume.pdf"
+          className="flex items-center font-medium px-8 py-3 rounded-full border-2 border-edge bg-surface text-main shadow-small hover:bg-hover transition-all whitespace-nowrap"
         >
-          Behind The Code
-        </Link>
+          Download Resume
+        </a>
       </div>
 
       <div className="flex items-center gap-3">
@@ -82,10 +65,11 @@ export const Introduction = () => {
           <a
             key={link.name}
             href={link.link}
+            target="_blank"
+            rel="noreferrer"
             title={link.name}
             aria-label={link.name}
-            className={`text-2xl p-2 border-none rounded-full flex items-center justify-center shadow-lg hover:text-orange-500 transition-all duration-300
-              ${theme ? "bg-white/70 border-white/80" : "bg-white/[0.07] border-white/15 text-white"}`}
+            className="text-2xl p-2 rounded-full flex items-center justify-center bg-surface text-main shadow-soft hover:text-accent transition-all duration-300"
           >
             {link.icon}
           </a>

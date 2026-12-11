@@ -1,6 +1,5 @@
 import {
   AlertTriangle,
-  Boxes,
   CheckCircle2,
   Cloud,
   Database,
@@ -12,30 +11,18 @@ import {
   Search,
   Server,
   ShieldCheck,
-  Target,
-  TrendingUp,
   UserCircle,
   Users,
-  Wrench,
 } from "lucide-react";
-import { useTheme } from "../../../redux/hooks/themeHook";
 
-/* theme === true  -> light mode
-   theme === false -> dark mode  (same convention as ProjectCardHeader) */
-function useStyles() {
-  const { theme } = useTheme();
-  return {
-    theme,
-    panel: theme ? "border-white bg-white/20" : "border-white/5 bg-white/3",
-    card: theme
-      ? "border-slate-300/70 bg-white/60"
-      : "border-white/15 bg-white/[0.07]",
-    title: theme ? "text-slate-900" : "text-white",
-    body: theme ? "text-slate-600" : "text-white/70",
-    muted: theme ? "text-slate-500" : "text-white/50",
-    accent: theme ? "text-orange-600" : "text-orange-400",
-  };
-}
+const s = {
+  panel: "border-edge bg-card",
+  card: "rounded-2xl border border-line bg-card-inner p-5 shadow-small",
+  title: "text-main",
+  body: "text-muted",
+  muted: "text-subtle",
+  accent: "text-accent",
+};
 
 const FEATURE_ICONS = {
   Authentication: ShieldCheck,
@@ -54,31 +41,23 @@ const DEPLOYMENT_ICONS = {
 
 function IconBadge({ icon: Icon, size = 18 }) {
   return (
-    <span className="inline-flex rounded-full bg-orange-500 p-2.5 text-white shadow-[inset_0_2px_8px_rgba(255,255,255,0.5)]">
+    <span className="inline-flex rounded-full bg-accent p-2.5 text-on-accent">
       <Icon size={size} aria-hidden="true" />
     </span>
   );
 }
 
 function Panel({ n, title, children }) {
-  const { theme } = useTheme();
-  const s = useStyles();
   return (
     <section
-      className={`relative overflow-hidden w-full max-w-6xl py-6 px-4 md:p-10 border-2 shadow-sm rounded-4xl ${s.panel}`}
+      className={`relative w-full max-w-6xl overflow-hidden rounded-4xl border-2 px-4 py-6 shadow-soft md:p-10 ${s.panel}`}
     >
       {title && (
-        <div className="flex items-center gap-4 mb-5">
-          <span
-            className={`grid place-items-center h-11 w-11 shrink-0 rounded-xl border-2 font-mono text-sm ${
-              theme
-                ? "border-slate-300 text-slate-700"
-                : "border-white/25 text-white/80"
-            } `}
-          >
+        <div className="mb-5 flex items-center gap-4">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-line font-roboto text-sm text-muted">
             {n}
           </span>
-          <h2 className={`text-xl sm:text-2xl font-semibold ${s.title}`}>
+          <h2 className={`text-xl font-semibold sm:text-2xl ${s.title}`}>
             {title}
           </h2>
         </div>
@@ -89,7 +68,6 @@ function Panel({ n, title, children }) {
 }
 
 function CheckList({ items }) {
-  const s = useStyles();
   return (
     <ul className="space-y-2.5">
       {items.map((item) => (
@@ -109,14 +87,9 @@ function CheckList({ items }) {
 }
 
 export default function ProjectMainSection({ project }) {
-  const s = useStyles();
-  const { theme } = useTheme();
-
   if (!project) return null;
 
   const {
-    name,
-    image,
     statistics,
     overview,
     features,
@@ -124,10 +97,7 @@ export default function ProjectMainSection({ project }) {
     deployment,
     learnings,
     futureScope,
-    id,
   } = project;
-
-  const card = `rounded-2xl border p-5 shadow-sm ${s.card}`;
 
   return (
     <main className="flex w-full flex-col items-center gap-6 px-2 sm:px-4">
@@ -138,29 +108,22 @@ export default function ProjectMainSection({ project }) {
             {statistics.map(({ value, label }) => (
               <div
                 key={label}
-                className={`flex items-center justify-between rounded-2xl border p-5 shadow-sm
-                    ${
-                      theme
-                        ? "border-slate-300/70 bg-white/60"
-                        : "border-white/15 bg-white/[0.07]"
-                    }`}
+                className={`flex items-center justify-between ${s.card}`}
               >
-                <dd className={`mt-1 font-roboto text-sm ${s.muted}`}>
-                  {label}
-                </dd>
-                <dt className={`font-inter text-xl font-bold ${s.title}`}>
+                <dt className={`font-roboto text-sm ${s.muted}`}>{label}</dt>
+                <dd className={`font-inter text-xl font-bold ${s.title}`}>
                   {value}
-                </dt>
+                </dd>
               </div>
             ))}
           </dl>
         </Panel>
       )}
 
-      {/* Overview + preview */}
-      <Panel n={"01"} title="Project overview">
+      {/* Overview */}
+      <Panel n="01" title="Project overview">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className={card}>
+          <div className={s.card}>
             <h3
               className={`flex items-center gap-2 font-inter font-semibold ${s.title}`}
             >
@@ -174,7 +137,7 @@ export default function ProjectMainSection({ project }) {
               {overview.problem}
             </p>
           </div>
-          <div className={card}>
+          <div className={s.card}>
             <h3
               className={`flex items-center gap-2 font-inter font-semibold ${s.title}`}
             >
@@ -189,24 +152,15 @@ export default function ProjectMainSection({ project }) {
             </p>
           </div>
         </div>
-
-        {/* {image && (
-          <img
-            src={image}
-            alt={`${name} preview`}
-            loading="lazy"
-            className={`mt-6 w-full rounded-2xl border object-cover shadow-lg ${s.card}`}
-          />
-        )} */}
       </Panel>
 
       {/* Features */}
-      <Panel n={"02"} title="Key features">
+      <Panel n="02" title="Key features">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, description }) => {
             const Icon = FEATURE_ICONS[title] ?? CheckCircle2;
             return (
-              <article key={title} className={card}>
+              <article key={title} className={s.card}>
                 <Icon className={`h-5 w-5 ${s.accent}`} aria-hidden="true" />
                 <h3 className={`mt-3 font-inter font-semibold ${s.title}`}>
                   {title}
@@ -223,15 +177,15 @@ export default function ProjectMainSection({ project }) {
       </Panel>
 
       {/* Engineering */}
-      <Panel n={"03"} title="Engineering decisions">
+      <Panel n="03" title="Engineering decisions">
         <div className="grid gap-4 md:grid-cols-2">
-          <div className={card}>
+          <div className={s.card}>
             <h3 className={`mb-3 font-inter font-semibold ${s.title}`}>
               Architecture
             </h3>
             <CheckList items={engineering.architecture} />
           </div>
-          <div className={card}>
+          <div className={s.card}>
             <h3 className={`mb-3 font-inter font-semibold ${s.title}`}>
               Implementation
             </h3>
@@ -242,10 +196,10 @@ export default function ProjectMainSection({ project }) {
 
       {/* Challenges */}
       {engineering.challenges?.length > 0 && (
-        <Panel n={"04"} title="Challenges & solutions">
+        <Panel n="04" title="Challenges & solutions">
           <div className="space-y-4">
             {engineering.challenges.map((c) => (
-              <article key={c.title} className={card}>
+              <article key={c.title} className={s.card}>
                 <h3 className={`font-inter text-lg font-semibold ${s.title}`}>
                   {c.title}
                 </h3>
@@ -275,12 +229,12 @@ export default function ProjectMainSection({ project }) {
       )}
 
       {/* Deployment */}
-      <Panel n={"05"} title="Deployment">
+      <Panel n="05" title="Deployment">
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {Object.entries(deployment).map(([key, value]) => {
             const Icon = DEPLOYMENT_ICONS[key] ?? Server;
             return (
-              <div key={key} className={card}>
+              <div key={key} className={s.card}>
                 <Icon className={`h-5 w-5 ${s.accent}`} aria-hidden="true" />
                 <dt
                   className={`mt-3 font-roboto text-sm capitalize ${s.muted}`}
