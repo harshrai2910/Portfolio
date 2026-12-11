@@ -14,11 +14,11 @@ export const EngineeringCard = ({
       className="group grid h-full grid-cols-1 gap-4 rounded-3xl border border-edge bg-card-inner p-2 shadow-small transition hover:-translate-y-0.5 hover:shadow-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] sm:gap-5"
     >
       {/* Image: fills the row height on sm+ without making the card taller */}
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-page sm:aspect-auto sm:min-h-48">
+      <div className="group relative aspect-video overflow-hidden rounded-2xl border border-line bg-page sm:aspect-auto sm:min-h-48">
         <img
           src={image}
           alt=""
-          className="h-full w-full object-cover object-center sm:absolute sm:inset-0"
+          className="h-full w-full object-cover object-center transition-transform duration-500 ease-in-out group-hover:scale-105 sm:absolute sm:inset-0"
         />
       </div>
 

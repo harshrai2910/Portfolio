@@ -15,11 +15,11 @@ export const ProjectCard = ({
       className="group grid w-full grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 rounded-3xl p-3 transition border-2 border-edge bg-card-inner shadow-small hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       {/* Left: image */}
-      <div className="aspect-16/10 md:col-span-5 overflow-hidden rounded-2xl shadow-small">
+      <div className="aspect-16/10 md:col-span-5 overflow-hidden rounded-2xl shadow-small group">
         <img
           src={image}
           alt={`${name} preview`}
-          className="h-full w-full object-cover object-top"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
         />
       </div>
 

@@ -49,9 +49,9 @@
   --color-edge: rgb(255 255 255 / 0.08);
   --color-line: #3f3f46;
 
-  --color-accent: #2dd4bf;
-  --color-accent-hover: #5eead4;
-  --color-on-accent: #042f2e;
+  --color-accent: #fc8320; /* orange-400 */
+  --color-accent-hover: #f7a043; /* orange-300 */
+  --color-on-accent: #431407; /* orange-950 */
 
   --shadow-soft: 0 10px 30px rgb(0 0 0 / 0.35);
   --shadow-small: 0 2px 8px rgb(0 0 0 / 0.3);

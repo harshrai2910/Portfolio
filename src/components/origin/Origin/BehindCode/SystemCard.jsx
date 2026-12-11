@@ -30,11 +30,11 @@ export default function SystemCard({ data }) {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-2xl bg-page">
+        <div className="group overflow-hidden rounded-2xl bg-page">
           <img
             src={data.image}
             alt={`${data.name} preview`}
-            className="aspect-16/10 w-full object-cover object-top"
+            className="aspect-16/10 w-full object-cover object-top transition-transform duration-500 ease-in-out group-hover:scale-105"
           />
         </div>
       </div>
