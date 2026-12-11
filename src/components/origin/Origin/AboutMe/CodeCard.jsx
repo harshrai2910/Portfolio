@@ -24,7 +24,7 @@ const LINES = [
     ["plain", ", "],
     ["str", '"Node.js"'],
     ["plain", ", "],
-    ["str", '"Express.js"'],
+    ["str", '"Express"'],
     ["plain", ", "],
     ["str", '"MongoDB"'],
     ["plain", "],"],
@@ -123,7 +123,6 @@ export const CodeCard = () => {
 
   return (
     <div className="relative w-full max-w-md md:max-w-sm lg:max-w-md shrink-0">
-      {/* soft orange glow behind the card, ties into the background blobs */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -inset-4 rounded-4xl bg-teal-500/10 blur-3xl"
@@ -131,7 +130,6 @@ export const CodeCard = () => {
 
       <div
         role="img"
-        aria-label="Code editor showing a JavaScript object describing Harsh Rai: full-stack developer working with React, Node.js, Redux and Tailwind, open to work."
         className={`relative overflow-hidden rounded-2xl border-2 shadow-xl md:rotate-1 transition-transform duration-300 md:hover:rotate-0
           ${theme ? "border-white bg-white" : "border-zinc-700 bg-zinc-900"}`}
       >
