@@ -32,8 +32,8 @@ function App() {
   return (
     <>
       <Background />
+      <Navbar />
       <main className="space-y-5">
-        <Navbar />
         <Routes>
           <Route path="/" element={<OriginSection />} />
           <Route path="/projects" element={<ProjectSection />} />
