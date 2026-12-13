@@ -3,6 +3,7 @@ import { IoLogoLinkedin } from "react-icons/io";
 import { DiGithubBadge } from "react-icons/di";
 import { TbBrandLeetcode } from "react-icons/tb";
 import { Link } from "react-router-dom";
+import { motion } from "motion/react";
 
 const links = [
   {
@@ -51,18 +52,20 @@ export const Introduction = () => {
           View My Projects
         </Link>
 
-        <a
+        <motion.a
+          whileHover={{ y: -3 }}
           href={`${import.meta.env.BASE_URL}Harsh_Rai_Resume.pdf`}
           download="Harsh_Rai_Resume.pdf"
           className="flex items-center font-medium px-8 py-3 rounded-full border-2 border-edge bg-surface text-main shadow-small hover:bg-hover transition-all whitespace-nowrap"
         >
           Download Resume
-        </a>
+        </motion.a>
       </div>
 
       <div className="flex items-center gap-3">
         {links.map((link) => (
-          <a
+          <motion.a
+            whileHover={{ scale: 1.05 }}
             key={link.name}
             href={link.link}
             target="_blank"
@@ -72,7 +75,7 @@ export const Introduction = () => {
             className="text-2xl p-2 rounded-full flex items-center justify-center bg-surface text-main shadow-soft hover:text-accent transition-all duration-300"
           >
             {link.icon}
-          </a>
+          </motion.a>
         ))}
       </div>
     </div>

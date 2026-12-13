@@ -11,16 +11,16 @@ export const engineering = [
     description:
       "Exploring MVC architecture, REST APIs, middleware, and the structure behind a full-stack application.",
     image: img_01,
-    link: "/engineering/backend-architecture",
+    path: "/engineering/backend-architecture",
   },
   {
     id: 2,
     category: "Performance Engineering",
-    title: "The 20-Second Problem", 
+    title: "The 20-Second Problem",
     description:
       "How asynchronous image moderation reduced post creation response time from 15–20 seconds to approximately 1–2 seconds.",
     image: img_02,
-    link: "/engineering/performance-optimization",
+    path: "/engineering/performance-optimization",
   },
   {
     id: 3,
@@ -29,7 +29,7 @@ export const engineering = [
     description:
       "Exploring MongoDB schemas, compound indexes, unique constraints, and data integrity.",
     image: img_03,
-    link: "/engineering/database-design",
+    path: "/engineering/database-design",
   },
   {
     id: 4,
@@ -38,6 +38,6 @@ export const engineering = [
     description:
       "Understanding authentication, authorization, session management, and backend request validation.",
     image: img_04,
-    link: "/engineering/application-security",
+    path: "/engineering/application-security",
   },
 ];

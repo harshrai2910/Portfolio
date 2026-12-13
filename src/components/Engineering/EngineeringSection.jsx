@@ -1,9 +1,9 @@
 import { useLocation } from "react-router-dom";
 import sectionData from "../../data/headerData";
 import { UniversalHeader } from "../UniversalHeader";
-import { EngineeringSectionCard } from "./EngineeringSectionCard";
 import { engineering } from "../../data/engineeringData";
 import { Footer } from "../Footer";
+import { ProjectCard } from "../origin/Origin/featuredWork/ProjectCard";
 
 export const EngineeringSection = () => {
   const location = useLocation();
@@ -16,13 +16,13 @@ export const EngineeringSection = () => {
             data={sectionData.find((d) => d.path === location.pathname)}
           />
           {engineering.map((data) => (
-            <EngineeringSectionCard
+            <ProjectCard
               key={data.id}
               image={data.image}
               number={data.id}
               category={data.category}
               description={data.description}
-              to={data.link}
+              path={data.path}
             />
           ))}
         </div>

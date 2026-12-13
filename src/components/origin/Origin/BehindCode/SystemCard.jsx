@@ -23,7 +23,7 @@ export default function SystemCard({ data }) {
       className="group relative flex h-full w-full min-w-0 flex-col rounded-3xl sm:rounded-2xl border border-edge bg-card-inner p-1 sm:p-2 shadow-soft transition duration-300 ease-in-out hover:-translate-y-1 hover:bg-hover"
     >
       <div className="relative">
-        <div className="absolute top-2 right-2 flex items-center gap-1 rounded-lg bg-black/60 px-1.5 py-0.5 text-xs text-zinc-100">
+        <div className="absolute top-2 z-10 right-2 flex items-center gap-1 rounded-lg bg-black/60 px-1.5 py-0.5 text-xs text-zinc-100">
           <Link2 size={20} />
           <p className="grid grid-cols-[0fr] opacity-0 transition-all duration-300 ease-in-out group-hover:grid-cols-[1fr] group-hover:opacity-100">
             <span className="overflow-hidden whitespace-nowrap">Explore</span>
